@@ -66,9 +66,21 @@
 .home-assistant-strip h2 { font: 600 30px/1 var(--font-display); margin: 0 0 7px; }
 .home-assistant-strip p { font-size: 13px; color: var(--muted); }
 .map-page-content { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: 24px 28px 28px; gap: 22px; }
-.map-page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.map-page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .map-page-heading h1 { font: 600 40px/1 var(--font-display); margin: 7px 0 0; }
 .map-page-heading p { color: var(--muted); font-size: 12px; max-width: 320px; line-height: 1.7; }
+.map-page-intro { display: grid; justify-items: start; gap: 8px; }
+.map-page-intro p { margin: 0; }
+.map-help-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border: 1px solid var(--line); border-radius: var(--radius-pill); color: var(--navy); background: white; font: 600 11px var(--font-body); cursor: pointer; }
+.map-help-toggle:hover, .map-help-toggle[aria-expanded="true"] { border-color: var(--blue); color: var(--blue); }
+.map-help-toggle:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.map-help { flex-basis: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--canvas); font-size: 12px; }
+.map-help header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; color: var(--navy); }
+.map-help header button { display: grid; place-items: center; padding: 4px; border: 0; border-radius: 6px; color: var(--muted); background: none; cursor: pointer; }
+.map-help ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.map-help li { display: flex; gap: 8px; align-items: flex-start; line-height: 1.5; color: var(--ink); }
+.map-help li svg { flex: none; margin-top: 2px; color: var(--blue); }
+@media(max-width:700px) { .map-help ol { grid-template-columns: 1fr; } }
 .map-page-heading .map-account-error { flex-basis: 100%; max-width: none; margin: 0; color: var(--danger); }
 .map-account-error button { margin-left: 8px; padding: 4px 9px; border: 1px solid #ae3b3733; border-radius: 8px; color: var(--danger); background: white; font: 600 11px var(--font-body); cursor: pointer; }
 .map-page-map { flex: 1; min-height: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }

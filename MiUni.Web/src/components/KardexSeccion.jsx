@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FileUp, GraduationCap, Pencil, Plus, Save, Trash2 } from "lucide-react";
+import { CheckCircle2, FileUp, GraduationCap, Pencil, Plus, Save, Trash2 } from "lucide-react";
 import { ESTADOS_MATERIA, eliminarMateria, guardarKardex, guardarMateria, leerKardexPdf, obtenerKardex } from "../services/kardex";
 import { mensajeError } from "../services/comunidad";
 
@@ -12,6 +12,14 @@ export default function KardexSeccion() {
   const [error, setError] = useState("");
   const [vista, setVista] = useState(null);
   const [ocupado, setOcupado] = useState(false);
+  const [aviso, setAviso] = useState("");
+
+  // Retroalimentación: el aviso de éxito se quita solo después de unos segundos.
+  useEffect(() => {
+    if (!aviso) return;
+    const t = setTimeout(() => setAviso(""), 4000);
+    return () => clearTimeout(t);
+  }, [aviso]);
 
   async function cargar() {
     try { setKardex(await obtenerKardex()); }
@@ -20,13 +28,15 @@ export default function KardexSeccion() {
   useEffect(() => { void Promise.resolve().then(cargar); }, []);
 
   async function guardar(e) {
-    e.preventDefault(); setError("");
-    try { await guardarMateria(form.id, form); setForm(null); await cargar(); }
+    e.preventDefault(); setError(""); setAviso("");
+    const nueva = !form.id;
+    try { await guardarMateria(form.id, form); setForm(null); await cargar(); setAviso(nueva ? `Se agregó «${form.materia}» a tu kárdex.` : `Se guardaron los cambios de «${form.materia}».`); }
     catch (err) { setError(mensajeError(err)); }
   }
   async function borrar(m) {
     if (!window.confirm(`¿Quitar ${m.materia} de tu kárdex?`)) return;
-    try { await eliminarMateria(m.id); await cargar(); }
+    setAviso("");
+    try { await eliminarMateria(m.id); await cargar(); setAviso(`Se quitó «${m.materia}» de tu kárdex.`); }
     catch (err) { setError(mensajeError(err)); }
   }
   async function leerPdf(e) {
@@ -40,7 +50,8 @@ export default function KardexSeccion() {
   }
   async function confirmarPdf() {
     setOcupado(true); setError("");
-    try { setKardex(await guardarKardex(vista)); setVista(null); }
+    setAviso("");
+    try { const total = vista.length; setKardex(await guardarKardex(vista)); setVista(null); setAviso(`Listo: se guardaron ${total} materias en tu kárdex.`); }
     catch (err) { setError(mensajeError(err)); }
     finally { setOcupado(false); }
   }
@@ -53,6 +64,7 @@ export default function KardexSeccion() {
     <header><h2><GraduationCap size={18}/> Mi kárdex</h2><span>{kardex.materias.length}</span></header>
     <p className="perfil-kardex-ayuda">ChatMuni usa tu kárdex y tu horario para responder dudas sobre tus materias, créditos y clases.</p>
     {error && <div className="perfil-alerta" role="alert">{error}</div>}
+    {aviso && <div className="perfil-exito" role="status"><CheckCircle2 size={16}/> {aviso}</div>}
     {r && kardex.materias.length > 0 && <div className="perfil-kardex-resumen">
       <article><span>CRÉDITOS APROBADOS</span><strong>{r.creditosAprobados}</strong></article>
       <article><span>PROMEDIO</span><strong>{r.promedio ?? "—"}</strong></article>
