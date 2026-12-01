@@ -56,6 +56,7 @@
 .perfil-alerta { margin:0 0 14px; padding:12px 14px; border:1px solid #e7bbbb; border-radius:var(--radius-sm); color:#8d2727; background:#fff2f2; font-size:12px; }
 .perfil-alerta { display:flex; align-items:center; justify-content:space-between; gap:14px; }
 .perfil-alerta button { flex:none; padding:7px 11px; border:1px solid #e7bbbb; border-radius:var(--radius-sm); color:#762321; background:white; font:600 11px var(--font-body); cursor:pointer; }
+.perfil-exito { display:flex; align-items:center; gap:8px; margin:0 0 14px; padding:12px 14px; border:1px solid #b5dcc0; border-radius:var(--radius-sm); color:#1f6b3a; background:#effaf2; font-size:12px; }
 .home-account { text-decoration:none; }
 .home-account:hover span { box-shadow:0 0 0 3px #e4d29b88; }
 .home-account:focus-visible { outline:3px solid var(--blue); outline-offset:4px; border-radius:var(--radius-pill); }
