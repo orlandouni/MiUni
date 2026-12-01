@@ -30,6 +30,11 @@ reglamento, los trámites y tu propio horario.
 | --- | --- |
 | ![Mapa del campus](docs/capturas/mapa.png) | ![ChatMuni](docs/capturas/chatmuni.png) |
 
+## Manual y versiones
+
+- [Manual de usuario](docs/manual/manual-usuario.md)
+- [Historial de versiones](CHANGELOG.md). Versión actual: **v1.1**.
+
 ## Tecnologías
 
 - **Frontend:** React + Vite, Leaflet.
